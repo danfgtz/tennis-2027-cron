@@ -1,0 +1,21 @@
+name: Check YouTube Highlights (5h Window)
+
+on:
+  schedule:
+    # Runs every 30 minutes to check completed matches for up to 5 hours post-match
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  highlights:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger /api/cron/highlights on Vercel
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -n "$CRON_SECRET" ]; then
+            curl -fsS -H "Authorization: Bearer $CRON_SECRET" "https://tennis-2027.vercel.app/api/cron/highlights"
+          else
+            curl -fsS "https://tennis-2027.vercel.app/api/cron/highlights"
+          fi
