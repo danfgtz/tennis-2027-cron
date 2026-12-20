@@ -15,7 +15,7 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           if [ -n "$CRON_SECRET" ]; then
-            curl -sS --fail-with-body
+            curl -sS --fail-with-body -H "Authorization: Bearer $CRON_SECRET" "https://tennis-2027.vercel.app/api/cron/pulse"
           else
-            curl -sS --fail-with-body
+            curl -sS --fail-with-body "https://tennis-2027.vercel.app/api/cron/pulse"
           fi
