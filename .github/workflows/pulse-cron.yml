@@ -2,7 +2,6 @@ name: Refresh 30-Min Social Pulse
 
 on:
   schedule:
-    # Runs every 30 minutes (UTC) — free on public GitHub repos (2,000 min/mo free on private)
     - cron: '*/30 * * * *'
   workflow_dispatch:
 
