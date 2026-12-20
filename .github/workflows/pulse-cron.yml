@@ -1,0 +1,21 @@
+name: Refresh 30-Min Social Pulse
+
+on:
+  schedule:
+    # Runs every 30 minutes (UTC) — free on public GitHub repos (2,000 min/mo free on private)
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger /api/cron/pulse on Vercel
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -n "$CRON_SECRET" ]; then
+            curl -fsS -H "Authorization: Bearer $CRON_SECRET" "https://tennis-2027.vercel.app/api/cron/pulse"
+          else
+            curl -fsS "https://tennis-2027.vercel.app/api/cron/pulse"
+          fi
