@@ -1,0 +1,21 @@
+name: Sync ATP Matches & Schedules
+
+on:
+  schedule:
+    # Runs every hour (UTC) — 24 runs/day (~720/mo), keeping total Search quota ~3,660 / 5,000 free
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+jobs:
+  matches:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger /api/cron/matches on Vercel
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -n "$CRON_SECRET" ]; then
+            curl -sS --fail-with-body -H "Authorization: Bearer $CRON_SECRET" "https://tennis-2027.vercel.app/api/cron/matches"
+          else
+            curl -sS --fail-with-body "https://tennis-2027.vercel.app/api/cron/matches"
+          fi
