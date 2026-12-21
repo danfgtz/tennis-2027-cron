@@ -3,7 +3,7 @@ name: Refresh 30-Min Social Pulse
 on:
   schedule:
         # Runs every 30 minutes (UTC) — 48 runs/day (~1,440/mo), paired with hourly news (~2,940/mo total of 5,000 free)
-    - cron: '*/30 * * * *'
+    - cron: '0 2 * * *'
   workflow_dispatch:
 
 jobs:
